@@ -24,13 +24,13 @@ print("90-degree pose ok")
 
 # --- measured offsets are applied
 g = angles_for(cfg, 120, 0, 12)
-assert abs(g["base"] - 135) < 1e-6, g
+assert abs(g["base"] - 90) < 1e-6, g
 t1, phi = solve_ik(cfg, 120, 12)
 assert abs(g["shoulder"] - (45 + t1)) < 1e-6 and abs(g["elbow"] - (90 + phi)) < 1e-6
-assert abs(angles_for(cfg, 100, 30, 70)["base"] - (135 + math.degrees(math.atan2(30, 100)))) < 1e-6
+assert abs(angles_for(cfg, 100, 30, 70)["base"] - (90 + math.degrees(math.atan2(30, 100)))) < 1e-6
 home = {n: j["home"] for n, j in cfg["arm"]["joints"].items()}
-assert home == {"base": 135, "gripper": 90, "shoulder": 45, "elbow": 90}, home
-print("measured offsets ok (forward=135, shoulder up=45)")
+assert home == {"base": 90, "gripper": 90, "shoulder": 45, "elbow": 90}, home
+print("measured offsets ok (forward=90, shoulder up=45)")
 
 # --- unreachable is refused, never clamped
 for p in [(300, 0, 12), (100, 0, 400), (-50, 0, 12)]:

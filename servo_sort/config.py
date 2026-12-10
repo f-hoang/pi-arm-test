@@ -20,7 +20,7 @@ DEFAULTS = {
         "work_raise": 50.0,         # board thickness the objects sit on
         "base_offset": 0.0,         # base axis -> shoulder pivot, horizontal
         # measured servo angles (degrees)
-        "base_forward": 135,        # base servo angle when the arm faces straight ahead
+        "base_forward": 90,         # base servo angle when the arm faces straight ahead (horn re-aligned)
         "shoulder_vertical": 45,    # shoulder angle when the upper arm points straight up
         "elbow_level": 90,          # elbow angle when the forearm is level
         "elbow_sign": 1,            # +1: higher elbow angle raises the forearm
@@ -31,7 +31,7 @@ DEFAULTS = {
         # channel, lowest/highest allowed angle, home angle.
         # Home pose: facing forward, upper arm up, forearm level, gripper open.
         "joints": {
-            "base":     {"ch": 0, "lo": 20, "hi": 175, "home": 135},
+            "base":     {"ch": 0, "lo": 45, "hi": 135, "home": 90},   # servo only responds ~45-135
             "gripper":  {"ch": 1, "lo": 50, "hi": 95, "home": 90},
             "shoulder": {"ch": 2, "lo": 40, "hi": 150, "home": 45},
             "elbow":    {"ch": 3, "lo": 20, "hi": 160, "home": 90},
@@ -44,13 +44,13 @@ DEFAULTS = {
         "settle_s": 0.7,   # wait after parking before the camera looks
     },
     # bin positions in mm: x forward, y left of the base axis. TODO measure.
-    # The base only turns about 40 degrees to the LEFT of forward but 115 to the
-    # right, so the bins are on the right. Run `python3 servo_arm.py check`.
+    # The base turns about 45 degrees each side of forward, so bins sit at the
+    # sides of the board. Run `python3 servo_arm.py check` after changing them.
     "bins": {
-        "red": [70.0, -100.0],
-        "blue": [120.0, -105.0],
-        "green": [45.0, -105.0],
-        "yellow": [95.0, -140.0],
+        "red": [110.0, 90.0],
+        "blue": [110.0, -90.0],
+        "green": [150.0, 100.0],
+        "yellow": [150.0, -100.0],
     },
     "park": None,  # joint angles for a pose that stays out of the camera's view
     "vision": {
@@ -71,8 +71,8 @@ DEFAULTS = {
     # (mm from the base axis). Set from the web page, "Calibrate" panel.
     "calibration": {
         "calibrated": False,
-        "px": [[120, 300], [520, 300], [520, 100], [120, 100]],
-        "mm": [[90, 60], [90, -60], [150, -60], [150, 60]],
+        "px": [[120, 300], [520, 300], [520, 60], [120, 60]],
+        "mm": [[90, 50], [90, -50], [150, -50], [150, 50]],
     },
     "sorting": {
         "max_retries": 2,      # extra tries per object after a failed grasp

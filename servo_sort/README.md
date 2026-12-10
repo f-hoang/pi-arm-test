@@ -12,6 +12,7 @@ On the arm (power off: set the arm by hand to the HOME pose - facing forward,
 upper arm up, forearm level, gripper open - then power VIN):
     python3 servo_arm.py table             # joint angles for sample points
     python3 servo_arm.py check             # are all bins and workspace corners reachable?
+    python3 jog.py 0 90 45 135             # base: confirm it reaches 45 and 135 each way
     python3 jog.py 1                       # find grip_closed, then set it in config.json
     python3 app.py --dry                   # real camera, arm only simulated
     python3 app.py                         # everything real

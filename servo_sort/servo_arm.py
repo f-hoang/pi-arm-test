@@ -3,7 +3,7 @@
 Coordinates (mm), origin on the work surface under the base's turning axis:
     x = forward, y = left (from the arm's point of view), z = height above surface.
 
-Measured: ch0 base (+ = left; faces forward at 135), ch1 gripper (90 = open,
+Measured: ch0 base (+ = left; faces forward at 90, usable about 45-135), ch1 gripper (90 = open,
 56 = fully closed), ch2 shoulder (+ = leans forward; upper arm vertical at 45),
 ch3 elbow (+ = raises forearm; forearm level at 90).
 Home pose = facing forward, upper arm up, forearm level (an "L"), gripper open.
